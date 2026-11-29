@@ -20,7 +20,7 @@ REBAL_MONTHS = {"Monthly": set(range(1, 13)), "Quarterly": {3, 6, 9, 12},
                 "Annual": {12}, "Never (buy and hold)": set()}
 DEFAULTS = {"w_vlue": 50, "freq": "Quarterly", "tc_bps": 10,
             "start": FIRST_START, "end": DEFAULT_END}
-REPO_URL = "https://github.com/LouisBlondeau00/REPO_NAME"
+REPO_URL = "https://github.com/LouisBlondeau00/value-momentum-app"
 
 # Series colours (validated categorical palette; SPY is the neutral benchmark)
 COLORS = {"Strategy (net)": "#257de0", "SPY": "#7a7a7a", "VLUE": "#f47230", "MTUM": "#00b894"}
