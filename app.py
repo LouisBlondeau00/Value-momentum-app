@@ -256,14 +256,22 @@ st.dataframe(styled, width="stretch", height=(len(table) + 1) * 35 + 3)
 turn = bt["turnover"].sum() / (len(bt) / 12)
 with st.expander("Calculation assumptions"):
     st.markdown(
-        f"- **Sample:** {rets.index[0]:%b %Y} to {rets.index[-1]:%b %Y} ({len(rets)} months). "
-        f"Average annual turnover: {turn:.2%}.\n"
-        "- Weights for each month are set at the end of the previous month.\n"
-        "- Average return × 12, volatility × √12.\n"
-        "- Sharpe = mean(R − Rf) / std(R − Rf) × √12; Rf = 13-week T-bill (^IRX), lagged one month.\n"
-        "- Alpha and beta from OLS of excess returns on SPY excess returns; alpha × 12, beta not annualized.\n"
-        "- Information ratio = mean(R − R_SPY) × 12 / tracking error.\n"
-        "- Fund fees are in the prices; transaction costs apply to the strategy only.")
+        f"Monthly returns from {rets.index[0]:%B %Y} to {rets.index[-1]:%B %Y} ({len(rets)} months). "
+        "Fund fees are already deducted from the prices. The weights for each month are fixed at the end "
+        "of the previous month, and transaction costs are charged on the strategy only "
+        f"(average turnover over the period: {turn:.2%} a year).")
+    st.markdown(r"""
+| Measure | Definition |
+|---|---|
+| Risk-free rate | $R_f$ = 13-week T-bill yield (^IRX) / 12, previous month-end |
+| Annualized average return | $12 \times \overline{R}$ |
+| Annualized volatility | $\sqrt{12} \times \sigma(R)$ |
+| Sharpe ratio | $\sqrt{12} \times \overline{R - R_f} \, / \, \sigma(R - R_f)$ |
+| Alpha and beta | OLS of $R - R_f = \alpha + \beta \, (R_{SPY} - R_f) + \varepsilon$; alpha $\times\,12$, beta not annualized |
+| Tracking error | $\sqrt{12} \times \sigma(R - R_{SPY})$ |
+| Information ratio | $12 \times \overline{R - R_{SPY}} \, / \, \text{tracking error}$ |
+| Maximum drawdown | Largest fall from a previous peak, month-end values |
+""")
 
 st.markdown(f'<div class="footer">Group Q · 2270 Financial Modelling, Nova SBE · '
             f'<a href="{REPO_URL}" target="_blank">Source code on GitHub</a> · '
