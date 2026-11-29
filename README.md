@@ -3,7 +3,7 @@
 Interactive version of the backtest in the Group Q investor prospectus (2270 Financial Modelling, Nova SBE).
 The portfolio holds VLUE (iShares MSCI USA Value Factor ETF) and MTUM (iShares MSCI USA Momentum Factor ETF); the benchmark is SPY.
 
-**Live app:** STREAMLIT_URL
+**Live app:** https://value-momentum-app-byegrd6bw8egnnxvafqbur.streamlit.app
 
 ## What the user can change
 
