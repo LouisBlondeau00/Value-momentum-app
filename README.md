@@ -21,8 +21,8 @@ Data, backtest and formulas are the same as in the notebook `FM_GroupQ_ValueMome
 Requires Python 3.11 or later and an internet connection.
 
 ```bash
-git clone https://github.com/LouisBlondeau00/value-momentum-app.git
-cd value-momentum-app
+git clone https://github.com/LouisBlondeau00/Value-momentum-app.git
+cd Value-momentum-app
 pip install -r requirements.txt
 streamlit run app.py
 ```
