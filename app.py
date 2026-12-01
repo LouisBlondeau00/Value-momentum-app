@@ -23,26 +23,48 @@ DEFAULTS = {"w_vlue": 50, "freq": "Quarterly", "tc_bps": 10,
 REPO_URL = "https://github.com/LouisBlondeau00/Value-momentum-app"
 
 # Series colours (validated categorical palette; SPY is the neutral benchmark)
-COLORS = {"Strategy (net)": "#257de0", "SPY": "#7a7a7a", "VLUE": "#f47230", "MTUM": "#00b894"}
+AMBER = "#ff9900"
+COLORS = {"Strategy (net)": "#e8770e", "SPY": "#c8c8c8", "VLUE": "#2a97d8", "MTUM": "#2fa84f"}
 WIDTHS = {"Strategy (net)": 2.75, "SPY": 2.0, "VLUE": 1.5, "MTUM": 1.5}
 
 st.set_page_config(page_title="Value-Momentum Equity Portfolio", page_icon="📈", layout="wide")
 
 st.markdown("""
 <style>
-.block-container {padding-top: 2.2rem; max-width: 1250px;}
-h1 {font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0;}
-.subtitle {color: #666; font-size: 1.02rem; margin: 0.2rem 0 1.1rem 0;}
-.pill {display: inline-block; padding: 0.18rem 0.7rem; border-radius: 999px; font-size: 0.82rem;
-       font-weight: 600; margin-bottom: 0.6rem;}
-.pill-default {background: rgba(37,125,224,0.12); color: #1d64b5;}
-.pill-custom {background: rgba(122,122,122,0.14); color: #555;}
-.legend {display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: 0.88rem; margin: 0.2rem 0 0.4rem 0;}
-.legend span {display: inline-flex; align-items: center; gap: 0.4rem;}
-.legend i {display: inline-block; width: 18px; border-radius: 2px;}
-div[data-testid="stMetricValue"] {font-size: 1.75rem;}
-.footer {color: #888; font-size: 0.82rem; margin-top: 1.5rem; border-top: 1px solid rgba(128,128,128,0.2);
-         padding-top: 0.8rem;}
+/* ---- terminal look: black background, amber accents, monospace ---- */
+.block-container {padding-top: 1.4rem; max-width: 1300px;}
+html, body, [class*="css"], .stMarkdown, .stCaption {font-family: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace;}
+.topbar {display: flex; justify-content: space-between; align-items: center; background: #ff9900; color: #000;
+         font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em; padding: 0.3rem 0.8rem; margin-bottom: 1rem;}
+.topbar span:last-child {font-weight: 500;}
+h1 {color: #ff9900 !important; font-weight: 700; letter-spacing: 0.01em; text-transform: uppercase;
+    font-size: 2rem !important; margin-bottom: 0;}
+h4 {color: #ff9900 !important; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.95rem !important;
+    border-bottom: 1px solid #333; padding-bottom: 0.35rem;}
+.subtitle {color: #9a9a9a; font-size: 0.9rem; margin: 0.3rem 0 0.9rem 0;}
+.pill {display: inline-block; padding: 0.15rem 0.6rem; font-size: 0.78rem; font-weight: 700;
+       letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.6rem;}
+.pill-default {background: #ff9900; color: #000;}
+.pill-custom {border: 1px solid #666; color: #bbb;}
+.legend {display: flex; gap: 1.4rem; flex-wrap: wrap; font-size: 0.82rem; margin: 0.4rem 0 0.4rem 0; color: #ddd;}
+.legend span {display: inline-flex; align-items: center; gap: 0.45rem;}
+.legend i {display: inline-block; width: 18px;}
+div[data-testid="stMetric"] {background: #0a0a0a; border: 1px solid #333 !important; border-radius: 0 !important;
+                             border-top: 2px solid #ff9900 !important;}
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] p {color: #ff9900 !important; text-transform: uppercase; font-size: 0.78rem;
+                                    letter-spacing: 0.05em;}
+[data-testid="stMetricValue"] p {font-size: 1.9rem; color: #fff;}
+button[data-baseweb="tab"] p {text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.82rem;}
+section[data-testid="stSidebar"] {border-right: 1px solid #333;}
+section[data-testid="stSidebar"] h2 {color: #ff9900; text-transform: uppercase; font-size: 1.05rem; letter-spacing: 0.05em;}
+.side-label {color: #ff9900; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.06em;
+             border-bottom: 1px solid #333; padding-bottom: 0.2rem; margin: 0.6rem 0 0.4rem 0;}
+div[data-testid="stExpander"] details {border-radius: 0; border-color: #333;}
+.stButton button {border-radius: 0; border: 1px solid #ff9900; color: #ff9900; background: #000;
+                  text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.8rem;}
+.stButton button:hover {background: #ff9900; color: #000;}
+.footer {color: #777; font-size: 0.75rem; margin-top: 1.5rem; border-top: 1px solid #333; padding-top: 0.7rem;}
+.footer a {color: #ff9900;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -128,7 +150,8 @@ def line_chart(wide: pd.DataFrame, series: list, y_title: str, y_format: str, he
                             legend=None)
     base = alt.Chart(long).encode(x=alt.X("Date:T", title=None, axis=alt.Axis(format="%Y", tickCount="year",
                                                                                grid=False)))
-    enc = dict(y=alt.Y("Value:Q", title=y_title, axis=alt.Axis(format=y_format, gridOpacity=0.35)),
+    enc = dict(y=alt.Y("Value:Q", title=y_title, axis=alt.Axis(format=y_format, gridColor="#262626",
+                                                                gridDash=[2, 3])),
                color=color, strokeWidth=width)
     lines = base.mark_line(strokeCap="round").encode(**enc)
     # strategy drawn last so it sits on top of the other lines
@@ -138,12 +161,16 @@ def line_chart(wide: pd.DataFrame, series: list, y_title: str, y_format: str, he
     hover = alt.selection_point(fields=["Date"], nearest=True, on="pointerover", empty=False, clear="pointerout")
     tip = [alt.Tooltip("Date:T", title="Month", format="%b %Y")] + [
         alt.Tooltip(f"{s}:Q", title=s, format=y_format) for s in series]
-    rule = alt.Chart(wide[series].reset_index(names="Date")).mark_rule(color="#999", strokeWidth=1).encode(
-        x="Date:T", opacity=alt.condition(hover, alt.value(0.7), alt.value(0)), tooltip=tip
+    rule = alt.Chart(wide[series].reset_index(names="Date")).mark_rule(color=AMBER, strokeWidth=1).encode(
+        x="Date:T", opacity=alt.condition(hover, alt.value(0.8), alt.value(0)), tooltip=tip
     ).add_params(hover)
-    points = lines.mark_point(filled=True, size=55, stroke="white", strokeWidth=1.5).encode(
+    points = lines.mark_point(filled=True, size=55, stroke="#000", strokeWidth=1.5).encode(
         opacity=alt.condition(hover, alt.value(1), alt.value(0)))
-    return (others + strategy + points + rule).properties(height=height).configure_view(strokeWidth=0)
+    mono = "IBM Plex Mono, Menlo, Consolas, monospace"
+    return ((others + strategy + points + rule).properties(height=height, background="#000")
+            .configure_view(strokeWidth=0)
+            .configure_axis(labelColor="#9a9a9a", titleColor="#9a9a9a", domainColor="#444", tickColor="#444",
+                            labelFont=mono, titleFont=mono, labelFontSize=11, titleFontWeight="normal"))
 
 
 def legend_html(series: list) -> str:
@@ -165,13 +192,13 @@ def reset_defaults():
 with st.sidebar:
     st.header("Assumptions")
     st.caption("Change an assumption to see how the result moves.")
-    st.markdown("**Portfolio**")
+    st.markdown('<div class="side-label">Portfolio</div>', unsafe_allow_html=True)
     w_vlue = st.slider("Weight in VLUE (%)", 0, 100, step=5, key="w_vlue",
                        help="The rest is invested in MTUM.") / 100
     st.caption(f"VLUE {w_vlue:.0%} · MTUM {1 - w_vlue:.0%}")
     freq = st.selectbox("Rebalancing", list(REBAL_MONTHS), key="freq")
     tc_bps = st.slider("Transaction cost (bps per dollar traded)", 0, 100, step=5, key="tc_bps")
-    st.markdown("**Sample period**")
+    st.markdown('<div class="side-label">Sample period</div>', unsafe_allow_html=True)
     start = st.date_input("Start date", min_value=FIRST_START, max_value=DEFAULT_END, key="start")
     end = st.date_input("End date", min_value=FIRST_START, key="end")
     st.button("Reset to prospectus defaults", on_click=reset_defaults, width="stretch")
@@ -180,6 +207,8 @@ with st.sidebar:
 is_default = all(st.session_state[k] == v for k, v in DEFAULTS.items())
 
 # ------------------------------------------------------------------ header
+st.markdown('<div class="topbar"><span>VLUE US · MTUM US · SPY US &lt;EQUITY&gt; BACKTEST</span>'
+            '<span>MONTHLY · USD · TOTAL RETURN</span></div>', unsafe_allow_html=True)
 st.title("Value-Momentum Equity Portfolio")
 st.markdown('<p class="subtitle">VLUE (iShares MSCI USA Value Factor ETF) and MTUM (iShares MSCI USA Momentum '
             'Factor ETF) against the S&amp;P 500 (SPY). Monthly total returns from Yahoo Finance.</p>',
@@ -248,8 +277,8 @@ with tab_dd:
 st.markdown("#### Performance measures")
 table = pd.DataFrame({k: {m: fmt(m, v) for m, v in d.items()} for k, d in stats.items()})
 styled = (table.style
-          .set_properties(subset=["Strategy (net)"], **{"font-weight": "600",
-                                                        "background-color": "rgba(37,125,224,0.08)"})
+          .set_properties(subset=["Strategy (net)"], **{"font-weight": "700", "color": "#ff9900",
+                                                        "background-color": "rgba(255,153,0,0.08)"})
           .set_properties(**{"text-align": "right"}))
 st.dataframe(styled, width="stretch", height=(len(table) + 1) * 35 + 3)
 
