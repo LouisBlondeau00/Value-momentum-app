@@ -4,7 +4,7 @@ primaryColor = "#ff9900"
 backgroundColor = "#000000"
 secondaryBackgroundColor = "#0d0d0d"
 textColor = "#e6e6e6"
-font = "monospace"
+font = "sans serif"
 borderColor = "#333333"
 dataframeHeaderBackgroundColor = "#141414"
 

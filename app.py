@@ -31,9 +31,9 @@ st.set_page_config(page_title="Value-Momentum Equity Portfolio", page_icon="📈
 
 st.markdown("""
 <style>
-/* ---- terminal look: black background, amber accents, monospace ---- */
+/* ---- terminal look: black background, amber accents ---- */
 .block-container {padding-top: 1.4rem; max-width: 1300px;}
-html, body, [class*="css"], .stMarkdown, .stCaption {font-family: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace;}
+[data-testid="stMetricValue"] p, .stDataFrame {font-variant-numeric: tabular-nums;}
 .topbar {display: flex; justify-content: space-between; align-items: center; background: #ff9900; color: #000;
          font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em; padding: 0.3rem 0.8rem; margin-bottom: 1rem;}
 .topbar span:last-child {font-weight: 500;}
@@ -166,11 +166,11 @@ def line_chart(wide: pd.DataFrame, series: list, y_title: str, y_format: str, he
     ).add_params(hover)
     points = lines.mark_point(filled=True, size=55, stroke="#000", strokeWidth=1.5).encode(
         opacity=alt.condition(hover, alt.value(1), alt.value(0)))
-    mono = "IBM Plex Mono, Menlo, Consolas, monospace"
+    font = "Source Sans Pro, Source Sans 3, Helvetica Neue, Arial, sans-serif"
     return ((others + strategy + points + rule).properties(height=height, background="#000")
             .configure_view(strokeWidth=0)
             .configure_axis(labelColor="#9a9a9a", titleColor="#9a9a9a", domainColor="#444", tickColor="#444",
-                            labelFont=mono, titleFont=mono, labelFontSize=11, titleFontWeight="normal"))
+                            labelFont=font, titleFont=font, labelFontSize=12, titleFontWeight="normal"))
 
 
 def legend_html(series: list) -> str:
