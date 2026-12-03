@@ -1,12 +1,12 @@
 [theme]
-base = "dark"
-primaryColor = "#ff9900"
-backgroundColor = "#000000"
-secondaryBackgroundColor = "#0d0d0d"
-textColor = "#e6e6e6"
+base = "light"
+primaryColor = "#e60000"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f4f0"
+textColor = "#1c1c1c"
 font = "sans serif"
-borderColor = "#333333"
-dataframeHeaderBackgroundColor = "#141414"
+borderColor = "#ccc9bc"
+dataframeHeaderBackgroundColor = "#f5f4f0"
 
 [client]
 toolbarMode = "minimal"
