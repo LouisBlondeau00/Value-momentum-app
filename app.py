@@ -23,48 +23,44 @@ DEFAULTS = {"w_vlue": 50, "freq": "Quarterly", "tc_bps": 10,
 REPO_URL = "https://github.com/LouisBlondeau00/Value-momentum-app"
 
 # Series colours (validated categorical palette; SPY is the neutral benchmark)
-AMBER = "#ff9900"
-COLORS = {"Strategy (net)": "#e8770e", "SPY": "#c8c8c8", "VLUE": "#2a97d8", "MTUM": "#2fa84f"}
+RED = "#e60000"
+COLORS = {"Strategy (net)": "#e60000", "SPY": "#8c8c8c", "VLUE": "#24639b", "MTUM": "#9c7a1f"}
 WIDTHS = {"Strategy (net)": 2.75, "SPY": 2.0, "VLUE": 1.5, "MTUM": 1.5}
 
 st.set_page_config(page_title="Value-Momentum Equity Portfolio", page_icon="📈", layout="wide")
 
 st.markdown("""
 <style>
-/* ---- terminal look: black background, amber accents ---- */
+/* ---- corporate look: white background, black type, red accents ---- */
 .block-container {padding-top: 1.4rem; max-width: 1300px;}
 [data-testid="stMetricValue"] p, .stDataFrame {font-variant-numeric: tabular-nums;}
-.topbar {display: flex; justify-content: space-between; align-items: center; background: #ff9900; color: #000;
-         font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em; padding: 0.3rem 0.8rem; margin-bottom: 1rem;}
-.topbar span:last-child {font-weight: 500;}
-h1 {color: #ff9900 !important; font-weight: 700; letter-spacing: 0.01em; text-transform: uppercase;
-    font-size: 2rem !important; margin-bottom: 0;}
-h4 {color: #ff9900 !important; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.95rem !important;
-    border-bottom: 1px solid #333; padding-bottom: 0.35rem;}
-.subtitle {color: #9a9a9a; font-size: 0.9rem; margin: 0.3rem 0 0.9rem 0;}
-.pill {display: inline-block; padding: 0.15rem 0.6rem; font-size: 0.78rem; font-weight: 700;
-       letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.6rem;}
-.pill-default {background: #ff9900; color: #000;}
-.pill-custom {border: 1px solid #666; color: #bbb;}
-.legend {display: flex; gap: 1.4rem; flex-wrap: wrap; font-size: 0.82rem; margin: 0.4rem 0 0.4rem 0; color: #ddd;}
+.topbar {display: flex; justify-content: space-between; align-items: center; background: #000; color: #fff;
+         font-size: 0.8rem; letter-spacing: 0.03em; padding: 0.45rem 0.9rem; margin-bottom: 1.2rem;
+         border-left: 6px solid #e60000;}
+.topbar span:first-child {font-weight: 700;}
+h1 {color: #000 !important; font-weight: 300; letter-spacing: -0.01em; font-size: 2.3rem !important; margin-bottom: 0;}
+h4 {color: #000 !important; font-weight: 600; font-size: 1.05rem !important;
+    border-bottom: 1px solid #ccc9bc; padding-bottom: 0.4rem;}
+.subtitle {color: #5a5a5a; font-size: 0.95rem; margin: 0.3rem 0 0.9rem 0;}
+.pill {display: inline-block; padding: 0.15rem 0.6rem; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.6rem;}
+.pill-default {background: #e60000; color: #fff;}
+.pill-custom {border: 1px solid #8c8c8c; color: #5a5a5a;}
+.legend {display: flex; gap: 1.4rem; flex-wrap: wrap; font-size: 0.85rem; margin: 0.4rem 0 0.4rem 0; color: #333;}
 .legend span {display: inline-flex; align-items: center; gap: 0.45rem;}
 .legend i {display: inline-block; width: 18px;}
-div[data-testid="stMetric"] {background: #0a0a0a; border: 1px solid #333 !important; border-radius: 0 !important;
-                             border-top: 2px solid #ff9900 !important;}
-[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] p {color: #ff9900 !important; text-transform: uppercase; font-size: 0.78rem;
-                                    letter-spacing: 0.05em;}
-[data-testid="stMetricValue"] p {font-size: 1.9rem; color: #fff;}
-button[data-baseweb="tab"] p {text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.82rem;}
-section[data-testid="stSidebar"] {border-right: 1px solid #333;}
-section[data-testid="stSidebar"] h2 {color: #ff9900; text-transform: uppercase; font-size: 1.05rem; letter-spacing: 0.05em;}
-.side-label {color: #ff9900; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.06em;
-             border-bottom: 1px solid #333; padding-bottom: 0.2rem; margin: 0.6rem 0 0.4rem 0;}
-div[data-testid="stExpander"] details {border-radius: 0; border-color: #333;}
-.stButton button {border-radius: 0; border: 1px solid #ff9900; color: #ff9900; background: #000;
-                  text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.8rem;}
-.stButton button:hover {background: #ff9900; color: #000;}
-.footer {color: #777; font-size: 0.75rem; margin-top: 1.5rem; border-top: 1px solid #333; padding-top: 0.7rem;}
-.footer a {color: #ff9900;}
+div[data-testid="stMetric"] {background: #f5f4f0; border: none !important; border-radius: 0 !important;
+                             border-left: 4px solid #e60000 !important;}
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] p {color: #5a5a5a !important; font-size: 0.85rem;}
+[data-testid="stMetricValue"] p {font-size: 1.9rem; color: #000; font-weight: 300;}
+section[data-testid="stSidebar"] {border-right: 1px solid #ccc9bc;}
+section[data-testid="stSidebar"] h2 {color: #000; font-size: 1.15rem; font-weight: 600;}
+.side-label {color: #e60000; font-size: 0.8rem; font-weight: 600; border-bottom: 1px solid #ccc9bc;
+             padding-bottom: 0.2rem; margin: 0.6rem 0 0.4rem 0;}
+div[data-testid="stExpander"] details {border-radius: 0; border-color: #ccc9bc;}
+.stButton button {border-radius: 0; border: 1px solid #000; color: #000; background: #fff; font-size: 0.85rem;}
+.stButton button:hover {background: #e60000; border-color: #e60000; color: #fff;}
+.footer {color: #8c8c8c; font-size: 0.78rem; margin-top: 1.5rem; border-top: 1px solid #ccc9bc; padding-top: 0.7rem;}
+.footer a {color: #e60000;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -150,7 +146,7 @@ def line_chart(wide: pd.DataFrame, series: list, y_title: str, y_format: str, he
                             legend=None)
     base = alt.Chart(long).encode(x=alt.X("Date:T", title=None, axis=alt.Axis(format="%Y", tickCount="year",
                                                                                grid=False)))
-    enc = dict(y=alt.Y("Value:Q", title=y_title, axis=alt.Axis(format=y_format, gridColor="#262626",
+    enc = dict(y=alt.Y("Value:Q", title=y_title, axis=alt.Axis(format=y_format, gridColor="#e4e2da",
                                                                 gridDash=[2, 3])),
                color=color, strokeWidth=width)
     lines = base.mark_line(strokeCap="round").encode(**enc)
@@ -161,15 +157,15 @@ def line_chart(wide: pd.DataFrame, series: list, y_title: str, y_format: str, he
     hover = alt.selection_point(fields=["Date"], nearest=True, on="pointerover", empty=False, clear="pointerout")
     tip = [alt.Tooltip("Date:T", title="Month", format="%b %Y")] + [
         alt.Tooltip(f"{s}:Q", title=s, format=y_format) for s in series]
-    rule = alt.Chart(wide[series].reset_index(names="Date")).mark_rule(color=AMBER, strokeWidth=1).encode(
+    rule = alt.Chart(wide[series].reset_index(names="Date")).mark_rule(color="#000", strokeWidth=1).encode(
         x="Date:T", opacity=alt.condition(hover, alt.value(0.8), alt.value(0)), tooltip=tip
     ).add_params(hover)
-    points = lines.mark_point(filled=True, size=55, stroke="#000", strokeWidth=1.5).encode(
+    points = lines.mark_point(filled=True, size=55, stroke="#fff", strokeWidth=1.5).encode(
         opacity=alt.condition(hover, alt.value(1), alt.value(0)))
     font = "Source Sans Pro, Source Sans 3, Helvetica Neue, Arial, sans-serif"
-    return ((others + strategy + points + rule).properties(height=height, background="#000")
+    return ((others + strategy + points + rule).properties(height=height, background="#fff")
             .configure_view(strokeWidth=0)
-            .configure_axis(labelColor="#9a9a9a", titleColor="#9a9a9a", domainColor="#444", tickColor="#444",
+            .configure_axis(labelColor="#5a5a5a", titleColor="#5a5a5a", domainColor="#8c8c8c", tickColor="#8c8c8c",
                             labelFont=font, titleFont=font, labelFontSize=12, titleFontWeight="normal"))
 
 
@@ -277,8 +273,8 @@ with tab_dd:
 st.markdown("#### Performance measures")
 table = pd.DataFrame({k: {m: fmt(m, v) for m, v in d.items()} for k, d in stats.items()})
 styled = (table.style
-          .set_properties(subset=["Strategy (net)"], **{"font-weight": "700", "color": "#ff9900",
-                                                        "background-color": "rgba(255,153,0,0.08)"})
+          .set_properties(subset=["Strategy (net)"], **{"font-weight": "700", "color": "#e60000",
+                                                        "background-color": "rgba(230,0,0,0.05)"})
           .set_properties(**{"text-align": "right"}))
 st.dataframe(styled, width="stretch", height=(len(table) + 1) * 35 + 3)
 
