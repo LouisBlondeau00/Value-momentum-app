@@ -175,6 +175,29 @@ def legend_html(series: list) -> str:
     return f'<div class="legend">{items}</div>'
 
 
+def calendar_chart(returns: pd.DataFrame, series: list, height: int = 380):
+    """Grouped bars of calendar-year returns; partial first/last years are marked with *."""
+    yearly = (1 + returns[series]).groupby(returns.index.year).prod() - 1
+    months = returns.groupby(returns.index.year).size()
+    yearly.index = [f"{y}*" if months[y] < 12 else str(y) for y in yearly.index]
+    long = yearly.reset_index(names="Year").melt("Year", var_name="Series", value_name="Return")
+    bars = alt.Chart(long).mark_bar(cornerRadiusEnd=3).encode(
+        x=alt.X("Year:N", title=None, sort=None, axis=alt.Axis(labelAngle=0)),
+        xOffset=alt.XOffset("Series:N", sort=series),
+        y=alt.Y("Return:Q", title="Return in the year", axis=alt.Axis(format=".0%", gridColor="#e4e2da",
+                                                                        gridDash=[2, 3])),
+        color=alt.Color("Series:N", scale=alt.Scale(domain=series, range=[COLORS[s] for s in series]),
+                        legend=None),
+        tooltip=[alt.Tooltip("Year:N"), alt.Tooltip("Series:N"), alt.Tooltip("Return:Q", format=".2%")])
+    zero = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color="#8c8c8c").encode(y="y:Q")
+    font = "Source Sans Pro, Source Sans 3, Helvetica Neue, Arial, sans-serif"
+    return ((bars + zero).properties(height=height, background="#fff")
+            .configure_view(strokeWidth=0)
+            .configure_axis(labelColor="#5a5a5a", titleColor="#5a5a5a", domainColor="#8c8c8c",
+                            tickColor="#8c8c8c", labelFont=font, titleFont=font, labelFontSize=12,
+                            titleFontWeight="normal"))
+
+
 # ------------------------------------------------------------------ sidebar
 for k, v in DEFAULTS.items():
     st.session_state.setdefault(k, v)
@@ -259,7 +282,7 @@ st.write("")
 show_funds = st.toggle("Show the single funds (VLUE, MTUM)", value=True)
 shown = ["Strategy (net)", "SPY"] + (["VLUE", "MTUM"] if show_funds else [])
 
-tab_growth, tab_dd = st.tabs(["Growth of $1", "Drawdown"])
+tab_growth, tab_dd, tab_years = st.tabs(["Growth of $1", "Drawdown", "Calendar years"])
 with tab_growth:
     st.markdown(legend_html(shown), unsafe_allow_html=True)
     st.altair_chart(line_chart(cum, shown, "Value of $1", "$.2f"), width="stretch")
@@ -268,6 +291,10 @@ with tab_dd:
     st.markdown(legend_html(shown), unsafe_allow_html=True)
     st.altair_chart(line_chart(drawdown, shown, "Fall from previous peak", ".0%"), width="stretch")
     st.caption("Drawdown from the previous peak, month-end values.")
+with tab_years:
+    st.markdown(legend_html(["Strategy (net)", "SPY"]), unsafe_allow_html=True)
+    st.altair_chart(calendar_chart(pd.DataFrame(series), ["Strategy (net)", "SPY"]), width="stretch")
+    st.caption("Total return in each calendar year. * Partial year (the sample starts or ends during that year).")
 
 # ------------------------------------------------------------------ table
 st.markdown("#### Performance measures")
